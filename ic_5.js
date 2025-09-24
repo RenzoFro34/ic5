@@ -33,11 +33,26 @@ case "access":
         return 0.05;
         break;
 default:
-        return 0;}}
+        return 0;}};
 
 function priceAfterCategoryDiscount(product){
     let rate = getCategoryDiscount(category)
     return product.price * (1-rate)
-}
+};
 
-function findProductById(id)
+function findProductById(id) {
+    const product = products.find(p => p.id===id);
+    return product || null;
+};
+
+function lineItemTotal(cartItem){
+    const product = findProductById(cartItem.productId)
+    const discountedPrice = priceAfterCategoryDiscount(product);
+if (cart.qty <= 0)
+    return 0;
+return cartItem.qty * discountedPrice;
+};
+
+function orderSubtotal(cart) {
+    
+}
